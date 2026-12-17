@@ -1,0 +1,40 @@
+{
+  "name": "fvs-mcp",
+  "version": "0.1.2",
+  "description": "Upload screenshots and images from MCP clients to fotovssylku.ru and get shareable links or embed codes.",
+  "scripts": {
+    "test": "npm run build && node test.mjs && node personal.mjs",
+    "build": "tsc index.ts --noEmit --target es2023 --module nodenext --types node --skipLibCheck && esbuild index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs && chmod +x dist/index.cjs"
+  },
+  "keywords": [
+    "mcp",
+    "image-hosting",
+    "screenshots",
+    "codex",
+    "markdown"
+  ],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2"
+  },
+  "bin": {
+    "fvs-mcp": "dist/index.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist/index.cjs",
+    "index.ts"
+  ],
+  "homepage": "https://fotovssylku.ru/mcp"
+}
